@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include("partials/head") %>
+
+    <body>
+        <%- include("partials/nav") %>
+            <main>
+                <h1 class="page_header">Resources</h1>
+                <div id="pdfs">
+                    <a class="pdf" href="/pdf/Info1.pdf">Accounting Info</a>
+                    <a class="pdf" href="/pdf/Info2.pdf"> Benefit Audit Plan Info</a>
+                </div>
+                <div id="news_feed">
+                    <% if (articles.length===0) { %>
+                        <p>No news found.</p>
+                        <% } %>
+                            <% articles.forEach(article=> { %>
+                                <div id="news">
+                                    <h3>
+                                        <a href="<%= article.url %>" target="_blank" rel="noopener noreferrer">
+                                            <%= article.title %>
+                                        </a>
+                                    </h3>
+
+                                    <p id="data">
+                                        <%= article.source.name %> ·
+                                            <%= new Date(article.publishedAt).toLocaleDateString() %>
+                                    </p>
+
+                                    <% if (article.description) { %>
+                                        <p id="desc">
+                                            <%= article.description %>
+                                        </p>
+                                        <% } %>
+                                            <% if (article.urlToImage) { %>
+                                                <img id="news_img" src="<%= article.urlToImage %>" alt=""
+                                                    loading="lazy">
+                                                <% } %>
+                                </div>
+                                <% }) %>
+                </div>
+            </main>
+            <%- include("partials/footer") %>
+    </body>
+
+</html>

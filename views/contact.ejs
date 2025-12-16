@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include("partials/head") %>
+
+    <body>
+        <%- include("partials/nav") %>
+            <main>
+                <h1 class="page_header">Contact Us</h1>
+                <p>Tell us about your plan and what services you need assistance with. We'll respond as soon as
+                    possible.</p>
+                <form action="contact/submit" method="POST">
+                    <div class="form_row">
+                        <label for="name">First and Last Name</label>
+                        <input name="name" type="text" required>
+                    </div>
+                    <div class="form_row">
+                        <label for="email">Email Address</label>
+                        <input name="email" type="email" required>
+                    </div>
+                    <div class="form_row">
+                        <label for="company">Company / Organization Name</label>
+                        <input name="company" type="text">
+                    </div>
+                    <div class="form_row">
+                        <label for="role">Your role</label>
+                        <select name="role">
+                            <option value="">Select One</option>
+                            <option value="Plan Sponsor">Plan Sponsor</option>
+                            <option value="HR / Benefits">HR / Benefits</option>
+                            <option value="CPA Firm">CPA Firm</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form_row">
+                        <label for="plan_type">Plan Type</label>
+                        <select name="plan_type">
+                            <option value="">Select One</option>
+                            <option value="401(k)">401(k)</option>
+                            <option value="Multiple Employer 401(k)">Multiple Employer 401(k)</option>
+                            <option value="403(b)">403(b)</option>
+                            <option value="ESOP">ESOP</option>
+                            <option value="Not sure">Not sure</option>
+                        </select>
+                    </div>
+
+                    <fieldset class="form_row">
+                        <legend>Services Needed</legend>
+                        <div id="checkboxes">
+                            <label><input type="checkbox" name="services_requested"
+                                    value="Audited financial statements" /> Audited financial statements</label>
+                            <label><input type="checkbox" name="services_requested" value="Internal control review" />
+                                Internal control review</label>
+                            <label><input type="checkbox" name="services_requested"
+                                    value="DOL & IRS operational error review" /> DOL & IRS operational error
+                                review</label>
+                            <label><input type="checkbox" name="services_requested" value="Fraud risk assessment" />
+                                Fraud risk assessment</label>
+                            <label><input type="checkbox" name="services_requested"
+                                    value="Workflow efficiency review" />
+                                Workflow efficiency review</label>
+                            <label><input type="checkbox" name="services_requested"
+                                    value="Audit prep / financial statement prep" /> Audit prep / financial statement
+                                prep</label>
+                            <label><input type="checkbox" name="services_requested"
+                                    value="Assistance with DOL/IRS audit" /> Assistance with DOL/IRS audit</label>
+                            <label><input type="checkbox" name="services_requested"
+                                    value="CPA firm co-sourcing / audit management" /> CPA firm co-sourcing / audit
+                                management</label>
+                        </div>
+                    </fieldset>
+
+                    <div class="form_row">
+                        <label for="message">Message</label>
+                        <textarea name="message" rows="6" required
+                            placeholder="Briefly describe your needs and any of your concerns."></textarea>
+                    </div>
+
+                    <button class="btn" type="submit">Send Request</button>
+                </form>
+            </main>
+            <%- include("partials/footer") %>
+    </body>
+
+</html>
